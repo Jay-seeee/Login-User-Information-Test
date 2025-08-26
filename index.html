@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div id="app-container" class="relative bg-gray-400 p-8 rounded-2xl shadow-xl w-full max-w-md transition-all duration-300" style="transform-origin: center;">
+
+        <div id="login-view" class="view active">
+            <h2 class="text-4xl font-bold text-center text-gray-200 mb-6 shadow-2xl rounded-xl bg-gray-600 p-4">Login</h2>
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label for="login-username" class="block text-sm font-medium text-gray-700">Username</label>
+                    <input type="text" id="login-username" name="username" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="login-password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <div class="relative">
+                        <input type="password" id="login-password" name="password" required
+                               class="mt-1 block w-full pr-12 pl-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        <button type="button" id="toggleLoginPassword"
+                                class="absolute inset-y-0 right-0 px-3 py-2 text-sm font-medium text-gray-600 hover:text-gray-800 focus:outline-none">
+                            Show
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Sign In
+                </button>
+            </form>
+            <div class="mt-4 text-center text-sm">
+                <a href="#" id="link-create-account" class="font-medium text-indigo-600 hover:text-indigo-500">Create a New Account</a>
+                <span class="mx-2 text-gray-400">|</span>
+                <a href="#" id="link-reset-password" class="font-medium text-indigo-600 hover:text-indigo-500">Reset Password</a>
+            </div>
+            <p id="login-message" class="mt-4 text-center text-red-500"></p>
+        </div>
+
+        <div id="create-account-view" class="view hidden">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">Create Account</h2>
+            <form id="create-account-form" class="space-y-4">
+                <div>
+                    <label for="create-username" class="block text-sm font-medium text-gray-700">Username</label>
+                    <input type="text" id="create-username" name="username" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="create-password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <div class="relative">
+                        <input type="password" id="create-password" name="password" required
+                               class="mt-1 block w-full pr-12 pl-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        <button type="button" id="toggleCreatePassword"
+                                class="absolute inset-y-0 right-0 px-3 py-2 text-sm font-medium text-gray-600 hover:text-gray-800 focus:outline-none">
+                            Show
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label for="create-name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                    <input type="text" id="create-name" name="name" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="create-dob" class="block text-sm font-medium text-gray-700">Date of Birth (MM/DD/YYYY)</label>
+                    <input type="text" id="create-dob" name="dob" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="create-email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                    <input type="email" id="create-email" name="email" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="create-address" class="block text-sm font-medium text-gray-700">Home Address</label>
+                    <input type="text" id="create-address" name="address" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="create-school" class="block text-sm font-medium text-gray-700">School Attended</label>
+                    <input type="text" id="create-school" name="school" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="create-year" class="block text-sm font-medium text-gray-700">Current Year</label>
+                    <input type="text" id="create-year" name="year" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="create-course" class="block text-sm font-medium text-gray-700">Course of Study</label>
+                    <input type="text" id="create-course" name="course" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                    Create Account
+                </button>
+            </form>
+            <div class="mt-4 text-center text-sm">
+                <a href="#" id="link-back-to-login" class="font-medium text-indigo-600 hover:text-indigo-500">Back to Login</a>
+            </div>
+            <p id="create-account-message" class="mt-4 text-center text-red-500"></p>
+        </div>
+
+        <div id="reset-password-view" class="view hidden">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">Reset Password</h2>
+            <form id="reset-password-form" class="space-y-4">
+                <div>
+                    <label for="reset-username" class="block text-sm font-medium text-gray-700">Username</label>
+                    <input type="text" id="reset-username" name="username" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="reset-email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                    <input type="email" id="reset-email" name="email" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="new-password" class="block text-sm font-medium text-gray-700">New Password</label>
+                    <div class="relative">
+                        <input type="password" id="new-password" name="newPassword" required
+                               class="mt-1 block w-full pr-12 pl-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        <button type="button" id="toggleNewPassword"
+                                class="absolute inset-y-0 right-0 px-3 py-2 text-sm font-medium text-gray-600 hover:text-gray-800 focus:outline-none">
+                            Show
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-yellow-600 hover:bg-yellow-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500">
+                    Reset Password
+                </button>
+            </form>
+            <div class="mt-4 text-center text-sm">
+                <a href="#" id="link-back-to-login-from-reset" class="font-medium text-indigo-600 hover:text-indigo-500">Back to Login</a>
+            </div>
+            <p id="reset-password-message" class="mt-4 text-center text-red-500"></p>
+        </div>
+
+        <div id="profile-view" class="view hidden">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">User Profile</h2>
+            <div id="profile-details" class="space-y-2">
+            </div>
+            <div class="mt-6 space-y-3">
+                <button id="edit-profile-button" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Edit Personal Information
+                </button>
+                <button id="logout-button" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-gray-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
+                    Logout
+                </button>
+            </div>
+        </div>
+
+        <div id="edit-profile-view" class="view hidden">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">Edit Profile</h2>
+            <form id="edit-profile-form" class="space-y-4">
+                <div>
+                    <label for="edit-name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                    <input type="text" id="edit-name" name="name" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="edit-dob" class="block text-sm font-medium text-gray-700">Date of Birth (MM/DD/YYYY)</label>
+                    <input type="text" id="edit-dob" name="dob" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="edit-email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                    <input type="email" id="edit-email" name="email" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="edit-address" class="block text-sm font-medium text-gray-700">Home Address</label>
+                    <input type="text" id="edit-address" name="address" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="edit-school" class="block text-sm font-medium text-gray-700">School Attended</label>
+                    <input type="text" id="edit-school" name="school" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="edit-year" class="block text-sm font-medium text-gray-700">Current Year</label>
+                    <input type="text" id="edit-year" name="year" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="edit-course" class="block text-sm font-medium text-gray-700">Course of Study</label>
+                    <input type="text" id="edit-course" name="course" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                    Update Profile
+                </button>
+            </form>
+            <div class="mt-4 text-center text-sm">
+                <a href="#" id="link-back-to-profile" class="font-medium text-indigo-600 hover:text-indigo-500">Back to Profile</a>
+            </div>
+            <p id="edit-profile-message" class="mt-4 text-center text-red-500"></p>
+        </div>
+
+        <div id="message-box" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden">
+            <div class="bg-white p-6 rounded-lg shadow-xl max-w-sm w-full">
+                <p id="message-content" class="text-center text-gray-800"></p>
+                <div class="mt-4 text-center">
+                    <button id="close-message" class="bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
